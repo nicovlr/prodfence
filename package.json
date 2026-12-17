@@ -8,7 +8,7 @@
   "exports": { ".": "./src/engine.js", "./hooks": "./src/hooks.js" },
   "files": ["src", "bin", "hooks", "skills", ".claude-plugin", "examples", "README.md", "LICENSE"],
   "engines": { "node": ">=18" },
-  "scripts": { "test": "node --test test/" },
+  "scripts": { "test": "node --test" },
   "keywords": ["claude-code", "codex", "cursor", "hooks", "agent-skills", "prisma", "drizzle", "supabase", "neon", "database", "safety"],
   "author": "nicovlr",
   "license": "MIT",

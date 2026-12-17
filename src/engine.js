@@ -3,7 +3,7 @@
 import path from 'node:path';
 import { parse, expandWord, commandText, wordText } from './shell.js';
 import { RULES, normalizeName, parseOpts } from './rules.js';
-import { parseLocation, classifyLocation, providerOf, redact } from './hosts.js';
+import { parseLocation, classifyLocation, providerOf, redact, redactCommand } from './hosts.js';
 import { findRoot, loadConfig, loadState, saveState, readText, readDotenv, parseDotenv, composeServices, rel, exists, DEFAULT_ENV_FILES, CONFIG_FILE, STATE_FILE } from './project.js';
 import { buildMessage } from './message.js';
 
@@ -106,7 +106,7 @@ function simple(sc, session, ctx, depth, inherited) {
   selfGuard(cmd, sc, ctx);
   recordBranches(cmd, ctx);
   const rule = RULES[cmd.name];
-  if (!rule) return;
+  if (!rule || cmd.args.some((a) => a.v === '--help')) return;
   const h = helpers(cmd, sc, session, ctx);
   let found = [];
   try { found = rule(cmd, h); } catch (e) { found = [{ tool: cmd.name, op: cmd.name, effect: 'run a command prodfence failed to analyze', targets: [{ unknown: `internal error: ${e.message}`, source: 'prodfence' }] }]; }
@@ -114,7 +114,7 @@ function simple(sc, session, ctx, depth, inherited) {
 }
 
 function shorten(s, n = 160) {
-  const t = s.replace(/\s+/g, ' ').trim();
+  const t = redactCommand(s.replace(/\s+/g, ' ').trim());
   return t.length > n ? t.slice(0, n - 1) + '…' : t;
 }
 

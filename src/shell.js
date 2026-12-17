@@ -264,19 +264,12 @@ export function parse(src) {
     if (skipping) continue;
     if (!cur.words.length) {
       const first = t.segs[0];
-      if (!t.quoted && first && first.t === 'lit') {
-        const m = /^([A-Za-z_][A-Za-z0-9_]*)\+?=/.exec(first.s);
-        if (m) {
-          const segs = [{ t: 'lit', s: first.s.slice(m[0].length) }, ...t.segs.slice(1)];
-          cur.assigns.push({ name: m[1], word: { segs, raw: t.raw } });
-          continue;
-        }
-        if (t.segs.length === 1 && SKIP_WORDS.has(first.s)) continue;
-        if (t.segs.length === 1 && SKIP_COMMANDS.has(first.s)) { skipping = true; continue; }
+      if (!t.quoted && first && first.t === 'lit' && t.segs.length === 1) {
+        if (SKIP_WORDS.has(first.s)) continue;
+        if (SKIP_COMMANDS.has(first.s)) { skipping = true; continue; }
       }
-      // A quoted assignment value like FOO="bar baz" arrives as one word with the
-      // name in the first literal segment, already handled above.
-      if (first && first.t === 'lit') {
+      // FOO=bar and FOO="bar baz": the name sits in the first literal segment
+      if (first && first.t === 'lit' && /^[A-Za-z_]/.test(t.raw)) {
         const m = /^([A-Za-z_][A-Za-z0-9_]*)\+?=/.exec(first.s);
         if (m) {
           const segs = [{ t: 'lit', s: first.s.slice(m[0].length) }, ...t.segs.slice(1)];
@@ -294,8 +287,8 @@ export function parse(src) {
 // Turn a word list back into display text.
 export function commandText(cmd) {
   const parts = [];
-  for (const a of cmd.assigns) parts.push(a.name + '=' + quoteForDisplay(wordText(a.word)));
-  for (const w of cmd.words) parts.push(quoteForDisplay(wordText(w)));
+  for (const a of cmd.assigns) parts.push(a.word.raw || a.name + '=' + quoteForDisplay(wordText(a.word)));
+  for (const w of cmd.words) parts.push(w.raw || quoteForDisplay(wordText(w)));
   return parts.join(' ');
 }
 

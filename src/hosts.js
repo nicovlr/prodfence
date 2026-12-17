@@ -54,7 +54,19 @@ function stripPort(h) {
 }
 
 export function redact(u) {
-  return String(u).replace(/(\/\/[^:/@]+):[^@/]*@/, '$1:****@').replace(/([?&](password|api_key|apikey|token|sslpassword)=)[^&]*/gi, '$1****');
+  return String(u)
+    .replace(/(\/\/[^:/@\s'"]*):[^@/\s'"]*@/g, '$1:****@')
+    .replace(/([?&](password|api_key|apikey|token|sslpassword)=)[^&\s'"]*/gi, '$1****')
+    .replace(/\b(password\s*=\s*)[^\s'"]+/gi, '$1****');
+}
+
+// Redact secrets in a whole command line before it is echoed back.
+export function redactCommand(s) {
+  return redact(s)
+    .replace(/\b(PGPASSWORD|MYSQL_PWD|REDISCLI_AUTH|[A-Z_]*(PASSWORD|TOKEN|SECRET|API_KEY))=("[^"]*"|'[^']*'|\S+)/g, '$1=****')
+    .replace(/(--password[= ]|--pass[= ])("[^"]*"|'[^']*'|\S+)/g, '$1****')
+    .replace(/(^|\s)(-p)(?!\s)(\S+)/g, (all, sp, flag, val) => (/^\d+$/.test(val) ? all : `${sp}${flag}****`))
+    .replace(/(^|\s)-a\s+\S+/g, '$1-a ****');
 }
 
 export function isLocalHost(host) {
