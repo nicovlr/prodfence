@@ -4,12 +4,12 @@
     "name": "nicovlr",
     "url": "https://github.com/nicovlr"
   },
-  "description": "prodfence: destructive database commands aimed at a remote database are blocked and sent to a branch.",
+  "description": "Blocks destructive database commands that point at a remote database.",
   "plugins": [
     {
       "name": "prodfence",
       "source": "./",
-      "description": "Blocks destructive database commands aimed at a remote database and steers the agent to a throwaway Neon or Supabase branch. Local databases never prompt."
+      "description": "Blocks destructive database commands (Prisma, Drizzle, Supabase, Alembic, Rails, Django, Knex, Sequelize, TypeORM, psql, mysql, mongosh, redis-cli) when they point at a remote database, and tells the agent how to run them on a Neon or Supabase branch instead. Local databases are allowed. Node 18+, no dependencies."
     }
   ]
 }

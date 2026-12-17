@@ -1,16 +1,49 @@
 {
   "name": "prodfence",
   "version": "0.1.0",
-  "description": "Your agent can wipe any database except prod. Destructive commands aimed at a remote database are blocked and sent to a throwaway Neon or Supabase branch. Local databases never prompt.",
+  "description": "Blocks destructive database commands (Prisma, Drizzle, Supabase, Alembic, Rails, Django, Knex, Sequelize, TypeORM, psql, mysql, mongosh, redis-cli) when they point at a remote database, and tells the agent how to run them on a Neon or Supabase branch instead. Local databases are allowed. Node 18+, no dependencies.",
   "type": "module",
-  "bin": { "prodfence": "src/cli.js" },
+  "bin": {
+    "prodfence": "src/cli.js"
+  },
   "main": "src/engine.js",
-  "exports": { ".": "./src/engine.js", "./hooks": "./src/hooks.js" },
-  "files": ["src", "bin", "hooks", "skills", ".claude-plugin", "examples", "README.md", "LICENSE"],
-  "engines": { "node": ">=18" },
-  "scripts": { "test": "node --test" },
-  "keywords": ["claude-code", "codex", "cursor", "hooks", "agent-skills", "prisma", "drizzle", "supabase", "neon", "database", "safety"],
+  "exports": {
+    ".": "./src/engine.js",
+    "./hooks": "./src/hooks.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "hooks",
+    "skills",
+    ".claude-plugin",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "hooks",
+    "agent-skills",
+    "prisma",
+    "drizzle",
+    "supabase",
+    "neon",
+    "database",
+    "safety"
+  ],
   "author": "nicovlr",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/nicovlr/prodfence" }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nicovlr/prodfence"
+  }
 }
