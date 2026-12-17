@@ -1,0 +1,3 @@
+#!/bin/sh
+# On PATH for the Bash tool while the Claude Code plugin is enabled.
+exec node "$(dirname "$0")/../src/cli.js" "$@"
