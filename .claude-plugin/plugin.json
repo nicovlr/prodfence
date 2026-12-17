@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "prodfence",
+  "displayName": "prodfence",
+  "version": "0.1.0",
+  "description": "Your agent can wipe any database except prod. A PreToolUse hook that blocks destructive database commands (Prisma, Drizzle, Supabase, Alembic, Rails, Django, Knex, Sequelize, TypeORM, psql, mysql, mongosh, redis-cli) when they point at a remote database, and tells the agent how to run them on a throwaway Neon or Supabase branch instead. Local databases never prompt. Node 18+, no dependencies.",
+  "author": {
+    "name": "nicovlr",
+    "url": "https://github.com/nicovlr"
+  },
+  "homepage": "https://github.com/nicovlr/prodfence",
+  "repository": "https://github.com/nicovlr/prodfence",
+  "license": "MIT",
+  "keywords": ["database", "safety", "hooks", "prisma", "drizzle", "supabase", "neon", "alembic", "rails", "django", "guardrails", "agents"]
+}

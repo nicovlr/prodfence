@@ -1,0 +1,17 @@
+{
+  "description": "prodfence: deny destructive database commands aimed at a remote database",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/src/cli.js\" hook claude",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

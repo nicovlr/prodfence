@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "node .cursor/hooks/prodfence/cli.js hook cursor",
+        "timeout": 10,
+        "matcher": "prisma|drizzle|supabase|alembic|rails|rake|manage\\.py|django|knex|sequelize|typeorm|psql|mysql|mariadb|dropdb|pg_restore|mongo|redis|valkey|npm|pnpm|yarn|bun|npx|bash|sh |eval|prodfence"
+      }
+    ]
+  }
+}
